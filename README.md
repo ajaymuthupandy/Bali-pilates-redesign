@@ -12,6 +12,12 @@ npm run build && npm start
 
 Copy `.env.example` to `.env.local` to configure the two integrations below.
 
+## Deployment
+
+- GitHub: `ajaymuthupandy/Bali-pilates-redesign` (private).
+- Vercel: project `bali-pilates-redesign`, connected to the repo, so every push to `main` deploys to production and other branches get preview deployments.
+- Set `NEXT_PUBLIC_BOOKING_BASE_URL` and, optionally, `ENQUIRY_WEBHOOK_URL` under Project → Settings → Environment Variables (see `.env.example`).
+
 ## Structure
 
 The home page runs through these sections: Studio, Classes, Pricing, Offers, Teacher Training, Teachers, FAQ and Contact. Contact is the footer. The header nav jumps to each section and highlights the one you're in.
