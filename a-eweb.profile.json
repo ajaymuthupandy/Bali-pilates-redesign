@@ -1,0 +1,45 @@
+{
+  "site": "bali-pilates-plus",
+  "originalDomain": "https://www.balipilatesplus.com",
+  "siteType": "single-page",
+  "notes": [
+    "Booking calendars, pricing-plan checkout and member login stay on the studio's Wix booking system (balipilatesplus.com/booking-calendar, /pricing-plans/list, /account/my-bookings). These are booking targets, not links back to the old site; set NEXT_PUBLIC_BOOKING_BASE_URL when the domain moves.",
+    "Footer is the full-frame contact section (details, hours, enquiry form, wordmark, legal line) per the user's request: 'make the footer section aligned in a single frame'.",
+    "Hero has no visible headline (user removed it); an sr-only H1 remains for SEO."
+  ],
+  "fonts": {
+    "family": "Barlow",
+    "reason": "Closest open match to the DIN wordmark in the logo; the B+ mark stays as logo artwork",
+    "maxFamilies": 1
+  },
+  "colours": {
+    "brand": ["#24382f", "#3f7d73"],
+    "accent": "#95af91",
+    "neutrals": ["#f6f4ef", "#ece8df"],
+    "maxBrandColours": 2
+  },
+  "header": {
+    "behaviour": "sticky",
+    "navMinPx": 16
+  },
+  "layout": {
+    "maxSideMarginPx": 48,
+    "maxSectionPaddingPx": 96,
+    "sectionsFitOneScreen": true,
+    "footerFitsWithLastSection": true,
+    "maxFooterVh": 100
+  },
+  "motion": {
+    "scrollAnimations": "rich",
+    "allowPinnedSections": false,
+    "allowCursorEffects": false,
+    "heroSlideshow": "auto, no visible controls; pauses on hover, off screen and for reduced motion"
+  },
+  "images": {
+    "allowGeneratedImages": false,
+    "source": "Original Wix media library photos only"
+  },
+  "content": {
+    "copy": "short"
+  }
+}

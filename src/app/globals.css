@@ -1,0 +1,414 @@
+@import "tailwindcss";
+
+/* Brand tokens sampled from the original Bali Pilates Plus assets. */
+@theme {
+  --color-paper: #f6f4ef;
+  --color-paper-deep: #ece8df;
+  --color-ink: #24382f;
+  --color-ink-soft: #4a5a52;
+  --color-teal: #3f7d73;
+  --color-teal-deep: #30655c;
+  --color-sage: #95af91;
+  --color-line: rgb(36 56 47 / 0.14);
+  --color-line-light: rgb(246 244 239 / 0.16);
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* One family throughout: Barlow, the closest open match to the logo's DIN wordmark. */
+@theme inline {
+  --font-sans: var(--font-barlow), "Barlow", "DIN Next", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  /* Header bar height; the header adds a 1px border below it. */
+  --header-h: 3.75rem;
+  --header-total: calc(var(--header-h) + 1px);
+  /* One "frame": the viewport below the header. Desktop sections are sized to it. */
+  --frame: calc(100svh - var(--header-total));
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --gap: clamp(0.75rem, 1.4vw, 1.25rem);
+  --section-y: clamp(2.5rem, 1.75rem + 3vw, 5rem);
+  /* Vertical padding inside a frame, tighter on short screens. */
+  --frame-y: clamp(1.25rem, 3.6svh, 2.5rem);
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --header-h: 4.25rem;
+  }
+}
+
+@layer base {
+  html {
+    scroll-padding-top: var(--header-total);
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-sage);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-teal);
+    outline-offset: 3px;
+  }
+}
+
+/* ---------------------------------------------------------------- Type scale */
+
+/* Uppercase, lightly tracked display type echoes the logo wordmark. */
+@utility t-display {
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 10.6vw, 4.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+
+  @media (min-width: 48rem) {
+    font-size: min(9.1vw, 10.5rem);
+  }
+}
+
+@utility t-h2 {
+  font-weight: 300;
+  text-transform: uppercase;
+  font-size: clamp(2.25rem, 1.3rem + 3.6vw, 5rem);
+  line-height: 0.94;
+  letter-spacing: -0.005em;
+
+  /* One consistent, viewport-relative size on desktop so headings stay on one line. */
+  @media (min-width: 64rem) {
+    font-size: min(4.1vw, 4.75rem);
+  }
+}
+
+@utility t-h3 {
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  line-height: 1.25;
+  letter-spacing: 0.07em;
+}
+
+@utility t-statement {
+  font-weight: 300;
+  font-size: clamp(1.5rem, 1rem + 2.1vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+}
+
+@utility t-lead {
+  font-weight: 300;
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.375rem);
+  line-height: 1.45;
+}
+
+@utility t-label {
+  font-weight: 500;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+/* Menus, buttons and links: sentence case, 16px, same size in header and footer. */
+@utility t-ui {
+  font-weight: 500;
+  font-size: 1rem;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+}
+
+@utility t-figure {
+  font-weight: 200;
+  font-variant-numeric: tabular-nums lining-nums;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 105rem;
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* Padding that lines full-bleed split layouts up with the page grid's outer edge. */
+@utility pl-edge {
+  padding-left: max(var(--gutter), calc((100vw - 105rem) / 2 + var(--gutter)));
+}
+
+@utility pr-edge {
+  padding-right: max(var(--gutter), calc((100vw - 105rem) / 2 + var(--gutter)));
+}
+
+/* Exactly one viewport frame on desktop; content is sized to fit inside it. */
+@utility frame {
+  @media (min-width: 64rem) {
+    min-height: var(--frame);
+  }
+}
+
+@utility frame-y {
+  padding-block: var(--section-y);
+
+  @media (min-width: 64rem) {
+    padding-block: var(--frame-y);
+  }
+}
+
+@utility link-draw {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 100% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.45s var(--ease-soft);
+  padding-bottom: 3px;
+
+  &:hover {
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+  }
+}
+
+/* Horizontal rail: native swipe on touch / without JS; GSAP drives it on desktop. */
+@utility rail {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+
+  @media (max-width: 63.99rem) {
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------- Hero entrance (CSS only) */
+
+@keyframes rise {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 0.75rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-settle {
+    animation: settle 1.8s var(--ease-soft) both;
+  }
+  .rise > span {
+    display: block;
+    animation: rise 1.05s var(--ease-soft) both;
+  }
+  .fade-up {
+    animation: fade-up 0.9s var(--ease-soft) both;
+  }
+}
+
+/* ---------------------------------------------------------------- Training step switcher */
+
+.step-switch [data-step-img] {
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-soft);
+}
+
+.step-switch [data-step-img="0"] {
+  opacity: 1;
+}
+
+.step-switch:has([data-step="1"]:hover) [data-step-img="0"],
+.step-switch:has([data-step="2"]:hover) [data-step-img="0"] {
+  opacity: 0;
+}
+
+.step-switch:has([data-step="1"]:hover) [data-step-img="1"],
+.step-switch:has([data-step="2"]:hover) [data-step-img="2"] {
+  opacity: 1;
+}
+
+.step-switch [data-step]:hover {
+  opacity: 1;
+}
+
+.step-switch:has([data-step]:hover) [data-step]:not(:hover) {
+  opacity: 0.45;
+}
+
+/* ---------------------------------------------------------------- Accordion */
+
+details.accordion {
+  interpolate-size: allow-keywords;
+}
+
+details.accordion::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.4s var(--ease-soft),
+    content-visibility 0.4s allow-discrete;
+}
+
+details.accordion[open]::details-content {
+  block-size: auto;
+}
+
+details.accordion summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+details.accordion .accordion-icon {
+  transition: transform 0.35s var(--ease-soft);
+}
+
+details.accordion[open] .accordion-icon {
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details.accordion::details-content {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------- Long-form (articles, policy) */
+
+.prose-article {
+  max-width: 44rem;
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--color-ink-soft);
+}
+
+.prose-article > * + * {
+  margin-top: 1.1em;
+}
+
+.prose-article h2 {
+  color: var(--color-ink);
+  font-size: clamp(1.35rem, 1.2rem + 0.6vw, 1.75rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.15;
+  margin-top: 2.2em;
+}
+
+.prose-article h3 {
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 1.8em;
+}
+
+.prose-article h2 + *,
+.prose-article h3 + * {
+  margin-top: 0.6em;
+}
+
+.prose-article ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+
+.prose-article li + li {
+  margin-top: 0.35em;
+}
+
+.prose-article li::marker {
+  color: var(--color-teal);
+}
+
+.prose-article a {
+  color: var(--color-teal-deep);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+.prose-article blockquote {
+  border-left: 2px solid var(--color-teal);
+  padding-left: 1.25rem;
+  font-size: 1.35rem;
+  font-weight: 300;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.prose-article strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
